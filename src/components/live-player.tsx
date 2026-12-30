@@ -18,10 +18,12 @@ import { attachVolumeBoost, type VolumeBoostHandle } from '@/lib/volume-boost';
  * - 直播态 UI：无进度条、无倍速、无截图、无连播。
  */
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE || '').replace(/\/+$/, '');
+
 /** 代理地址前缀（新旧形式 /api/live/stream/… 与 /api/live/stream?url=… 的共同前缀，用于防二次代理） */
-const STREAM_PROXY_PREFIX = '/api/live/stream';
+const STREAM_PROXY_PREFIX = `${API_BASE}/api/live/stream`;
 /** 代理地址（查询串形式：路径里的 %2F 会被 EdgeOne 等网关归一化，查询串不受影响） */
-const STREAM_PROXY_BASE = '/api/live/stream?url=';
+const STREAM_PROXY_BASE = `${API_BASE}/api/live/stream?url=`;
 
 export function isFlvUrl(url: string): boolean {
   return /\.flv(\?|$)/i.test(url);
